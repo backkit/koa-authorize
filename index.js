@@ -49,7 +49,7 @@ module.exports = ({koa, authorize}) => {
         await Promise.all(existing);
 
         // check if all requested permissions are granted
-        const requested = ctx.__authzRequestedPermissions.map(el => new Promise((resolve, reject) =>
+        const requested = (ctx.__authzRequestedPermissions || []).map(el => new Promise((resolve, reject) =>
           acl.rel({
               userId: ctx.user.id,
               resourceType: el.resourceType,
